@@ -1,0 +1,336 @@
+{
+ "scan": "data/turntable_04_robot",
+ "units": "mm, deg",
+ "frame": "robot base",
+ "elapsed_s": 4.3,
+ "inputs": {
+  "system": "data/turntable_04_robot/system.json",
+  "job": "data/turntable_04_robot/job.json",
+  "job_values": {
+   "units": "mm",
+   "name": "turntable_04_robot",
+   "_note": "PLACEHOLDER workspace: cylinder r = platter radius, H 100 mm (box top ~75 mm; H 150 picked up an overhead object fixed to the camera), m 0",
+   "object": {
+    "length": 109.01,
+    "width": 109.01,
+    "height": 100.0
+   },
+   "footprint": "cylinder",
+   "placement_tolerance_mm": 0.0,
+   "output_voxel_mm": 1.0
+  }
+ },
+ "sensor": {
+  "sigma_mm": 0.77,
+  "pixel_pitch_mm": 0.47
+ },
+ "workspace": "cylinder r 77.1 mm around (0.0, 0.0), height 2.31 \u2026 100.0 mm above the table",
+ "processing": {
+  "floor_margin_sigma": 3.0,
+  "sor": {
+   "nb_neighbors": 20,
+   "std_ratio": 2.0
+  },
+  "largest_cluster": {
+   "enabled": false,
+   "eps_mm": 4.0,
+   "min_points": 10
+  },
+  "icp": {
+   "voxel_pitch_multiple": 2.0,
+   "normal_radius_mm": 3.0,
+   "max_nn": 30,
+   "schedule_mm": [
+    8.0,
+    4.0,
+    2.0
+   ],
+   "max_iteration": 30,
+   "min_overlap": 0.3
+  },
+  "pose_graph": {
+   "edge_prune_threshold": 0.25,
+   "preference_loop_closure": 2.0,
+   "reference": "most_edges"
+  },
+  "output": {
+   "normal_radius_voxel_multiple": 2.0
+  }
+ },
+ "derived": {
+  "icp_voxel_mm": 0.94,
+  "output_voxel_mm": 1.0
+ },
+ "views": [
+  {
+   "id": 0,
+   "raw": 77896,
+   "in_workspace": 30248,
+   "after_cleanup": 29442,
+   "correction_deg": 5.247,
+   "correction_mm": 5.228,
+   "C": [
+    [
+     0.995921,
+     -0.025776,
+     0.086465,
+     -5.07624
+    ],
+    [
+     0.027069,
+     0.999538,
+     -0.013821,
+     -0.946151
+    ],
+    [
+     -0.086069,
+     0.016105,
+     0.996159,
+     -0.817291
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": 1,
+   "raw": 77761,
+   "in_workspace": 30416,
+   "after_cleanup": 29542,
+   "correction_deg": 4.155,
+   "correction_mm": 4.767,
+   "C": [
+    [
+     0.99742,
+     -0.047548,
+     0.053779,
+     -4.694791
+    ],
+    [
+     0.047018,
+     0.998833,
+     0.011083,
+     -0.479949
+    ],
+    [
+     -0.054243,
+     -0.008526,
+     0.998491,
+     -0.670222
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "raw": 72233,
+   "in_workspace": 24947,
+   "after_cleanup": 24130,
+   "correction_deg": 3.045,
+   "correction_mm": 4.448,
+   "C": [
+    [
+     0.998856,
+     -0.039061,
+     0.027592,
+     -3.109047
+    ],
+    [
+     0.038412,
+     0.998981,
+     0.023685,
+     3.044481
+    ],
+    [
+     -0.02849,
+     -0.022598,
+     0.999339,
+     -0.921251
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "raw": 77854,
+   "in_workspace": 29951,
+   "after_cleanup": 29234,
+   "correction_deg": 0.0,
+   "correction_mm": 0.0,
+   "C": [
+    [
+     1.0,
+     0.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "raw": 77953,
+   "in_workspace": 30248,
+   "after_cleanup": 29445,
+   "correction_deg": 2.984,
+   "correction_mm": 1.495,
+   "C": [
+    [
+     0.999661,
+     -0.020686,
+     -0.015788,
+     -0.113667
+    ],
+    [
+     0.019953,
+     0.998776,
+     -0.045251,
+     0.38439
+    ],
+    [
+     0.016704,
+     0.044921,
+     0.998851,
+     1.439967
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "registration": {
+  "reference_view": 3,
+  "edges": [
+   {
+    "source": 0,
+    "target": 1,
+    "fitness": 0.977,
+    "inlier_rmse_mm": 0.756,
+    "pair_correction_deg": 3.101,
+    "pair_correction_mm": 1.05
+   },
+   {
+    "source": 0,
+    "target": 2,
+    "fitness": 0.451,
+    "inlier_rmse_mm": 0.866,
+    "pair_correction_deg": 4.041,
+    "pair_correction_mm": 4.319
+   },
+   {
+    "source": 0,
+    "target": 3,
+    "fitness": 0.437,
+    "inlier_rmse_mm": 0.755,
+    "pair_correction_deg": 6.808,
+    "pair_correction_mm": 5.083
+   },
+   {
+    "source": 0,
+    "target": 4,
+    "fitness": 0.43,
+    "inlier_rmse_mm": 0.764,
+    "pair_correction_deg": 3.625,
+    "pair_correction_mm": 5.24
+   },
+   {
+    "source": 1,
+    "target": 2,
+    "fitness": 0.591,
+    "inlier_rmse_mm": 0.785,
+    "pair_correction_deg": 1.684,
+    "pair_correction_mm": 4.159
+   },
+   {
+    "source": 1,
+    "target": 3,
+    "fitness": 0.578,
+    "inlier_rmse_mm": 0.764,
+    "pair_correction_deg": 4.233,
+    "pair_correction_mm": 3.769
+   },
+   {
+    "source": 1,
+    "target": 4,
+    "fitness": 0.558,
+    "inlier_rmse_mm": 0.829,
+    "pair_correction_deg": 6.347,
+    "pair_correction_mm": 6.846
+   },
+   {
+    "source": 2,
+    "target": 3,
+    "fitness": 0.94,
+    "inlier_rmse_mm": 0.795,
+    "pair_correction_deg": 2.709,
+    "pair_correction_mm": 4.433
+   },
+   {
+    "source": 2,
+    "target": 4,
+    "fitness": 0.9,
+    "inlier_rmse_mm": 0.86,
+    "pair_correction_deg": 4.548,
+    "pair_correction_mm": 4.739
+   },
+   {
+    "source": 3,
+    "target": 4,
+    "fitness": 0.97,
+    "inlier_rmse_mm": 0.745,
+    "pair_correction_deg": 3.163,
+    "pair_correction_mm": 1.166
+   }
+  ],
+  "unlinked_views": []
+ },
+ "overlap_gaps": {
+  "before": {
+   "median_mm": 1.815,
+   "within_3sigma": 0.59
+  },
+  "after": {
+   "median_mm": 0.682,
+   "within_3sigma": 0.917
+  }
+ },
+ "output": {
+  "merged": "merged.ply",
+  "points": 31585
+ }
+}

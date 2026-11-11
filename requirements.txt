@@ -1,0 +1,4 @@
+# Python 3.12
+open3d==0.20.0
+numpy>=2.0
+scipy>=1.13

@@ -1,0 +1,13 @@
+{
+ "units": "mm",
+ "name": "cube",
+ "_note": "PLACEHOLDER workspace: cylinder r = platter radius, H 100 mm (box top ~75 mm; H 150 picked up an overhead object fixed to the camera), m 0",
+ "object": {
+  "length": 109.01,
+  "width": 109.01,
+  "height": 100.0
+ },
+ "footprint": "cylinder",
+ "placement_tolerance_mm": 0.0,
+ "output_voxel_mm": 1.0
+}

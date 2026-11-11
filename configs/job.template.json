@@ -1,0 +1,9 @@
+{
+ "_help": "Job config = one scan; written by the operator software. Lengths in mm. The workspace kept around the object is: footprint (L/2 + m, W/2 + m) or cylinder radius sqrt(L^2+W^2)/2 + m around workspace_center_xy_mm, from table + 3 sigma up to table + H + m.",
+ "units": "mm",
+ "name": "my_object",
+ "object": {"length": 100.0, "width": 100.0, "height": 100.0},
+ "footprint": "box",
+ "placement_tolerance_mm": 10.0,
+ "output_voxel_mm": 1.0
+}

@@ -1,0 +1,24 @@
+{
+ "_help": "System config = the scanning cell. Set once by engineers; change after recalibration or tuning. All lengths in mm, robot base frame (as read from the robot controller). Keys starting with _ are ignored.",
+ "units": "mm",
+ "hand_eye": {
+  "_help": "T_ee_cam: end effector (flange) -> camera, 4x4, from hand-eye calibration",
+  "T_ee_cam": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]],
+  "source": "REPLACE: how and when it was calibrated, residual"
+ },
+ "table": {
+  "_help": "table top height in the base frame. If the table is tilted use \"plane\": [a, b, c, d] (a*x+b*y+c*z+d=0, normal up) instead of z_mm",
+  "z_mm": 0.0
+ },
+ "workspace_center_xy_mm": [0.0, 0.0],
+ "sensor": {
+  "_help": "sigma = depth noise at the working distance (datasheet precision); pixel_pitch = point spacing at that distance",
+  "sigma_mm": 0.77,
+  "pixel_pitch_mm": 0.47,
+  "source": "LUCID Helios2 family datasheet, Narrow, 1250 mode, 0.5 m; pitch measured at 0.5 m"
+ },
+ "processing": {
+  "_help": "optional; any key here overrides the defaults in pipeline/config.py (DEFAULT_PROCESSING). Example below = the defaults.",
+  "icp": {"schedule_mm": [8.0, 4.0, 2.0], "normal_radius_mm": 3.0, "min_overlap": 0.3}
+ }
+}
