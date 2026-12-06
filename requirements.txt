@@ -2,3 +2,4 @@
 open3d==0.20.0
 numpy>=2.0
 scipy>=1.13
+opencv-python-headless>=4.8   # tools/hand_eye_checkerboard.py only

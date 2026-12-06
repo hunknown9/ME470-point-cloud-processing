@@ -1,0 +1,23 @@
+{
+ "_help": "Real arm, NO hand-eye calibration yet (2026-12-06). Use: python3.12 run_pipeline.py --scan <app scan folder> --system configs/robot/system_uncalibrated.json (job.json comes from the scan folder). Replace hand_eye with the calibrated result (tools/hand_eye_checkerboard.py) when it exists.",
+ "units": "mm",
+ "hand_eye": {
+  "_help": "T_ee_cam: EE = DH frame 6 of ../ME470-integrated_sw/config/robot.toml (J6 axis at the receiving-lens height, z6 = J6 axis, x6 = view) -> Helios camera frame (x right, y down, z forward)",
+  "T_ee_cam": [[0, 0, 1, 39.25], [0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1]],
+  "source": "NOMINAL MODEL, not calibrated: view +x6, image up +y6 (user 2026-12-06: camera turned 90 deg CCW seen from behind it at the zero pose; matches the 2026-11-16 demo data), 39.25 mm J6 axis -> lens glass (user, tape; Helios Z origin = housing front, a few mm difference possible). Expect several mm / 1-2 deg error."
+ },
+ "table": {
+  "_help": "robot.toml base frame: z up through J1, origin at the table the object stands on",
+  "z_mm": 0.0
+ },
+ "workspace_center_xy_mm": [1000.0, 0.0],
+ "_workspace_note": "fallback only: the app's job.json carries object_centre_xy_mm for the pose set used (x 1000 for '1m', x 800 for 'p8m'), and that wins",
+ "sensor": {
+  "sigma_mm": 0.77,
+  "pixel_pitch_mm": 0.47,
+  "source": "LUCID Helios2 family datasheet, Narrow, 1250 mode, 0.5 m; pitch measured at 0.5 m (waypoints keep the camera 0.5 m from the object face)"
+ },
+ "processing": {
+  "_help": "defaults (pipeline/config.py). Uncalibrated poses may start 10-20 mm apart (1 deg of mount error at 525-779 mm); if ICP fails, try \"icp\": {\"schedule_mm\": [20.0, 8.0, 4.0, 2.0]} (first stage >= expected start error) and record the result in docs/test_log.md"
+ }
+}

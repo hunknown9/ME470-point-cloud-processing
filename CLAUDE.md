@@ -6,7 +6,7 @@ and next steps: `docs/progress.md`.
 This pipeline fuses the per-waypoint scans into one cloud: load → place (`T_base_ee @ T_ee_cam`) → workspace crop
 + outlier removal → ICP 8/4/2 mm + pose graph → merge (1 mm voxel). It ends at the merge; numeric QC and meshing
 are optional. Verified on Zaber turntable scans converted to robot format. This folder is the **canonical copy**
-(created 2026-11-10 from `../ME470-point-cloud-demo/`, which will be deleted). Not a git repo yet.
+(created 2026-11-10 from `../ME470-point-cloud-demo/`, which will be deleted). Git repo: github.com/hunknown9/ME470-point-cloud-processing (`main`).
 
 ## Docs
 - `README.md`: how to add a scan, run, and read results (user manual).
@@ -16,6 +16,7 @@ are optional. Verified on Zaber turntable scans converted to robot format. This 
 - `docs/robot_testing.md`: what the user must provide on the real robot, and the tuning plan. **Raise it when
   robot testing starts.**
 - `docs/system_and_interface.md`: the scan-folder contract shared with `../ME470-robot-control/`.
+- `docs/hand_eye_calibration.md`: checkerboard hand-eye (T_ee_cam) procedure, tool, expected accuracy.
 
 ## Layout
 - `run_pipeline.py --scan data/<name> [--system ...] [--job ...] [--out ...] [--viewer]`; also `run()` for the
@@ -25,6 +26,8 @@ are optional. Verified on Zaber turntable scans converted to robot format. This 
   (place, crop, SOR, ICP, pose graph, finalize), `viewer.py` (self-contained three.js HTML).
 - `configs/`: `system.template.json`, `job.template.json`, `turntable/turntable_2026-10-28_calibration.json`.
 - `tools/turntable_to_robot.py`: turntable capture folder → robot-format scan folder.
+- `tools/hand_eye_checkerboard.py` (+ `hand_eye_synthetic.py` test data): T_ee_cam from checkerboard captures
+  (capture-tool `.npz` + `T_base_ee`). Needs `opencv-python-headless`.
 - `data/cube/`: turntable_04 (box) in robot format. `results/turntable_04_robot/`: reference run.
 
 ## Run

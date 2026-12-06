@@ -7,7 +7,8 @@ system.json  — the scanning cell; set by engineers, changes only after recalib
       "hand_eye": {"T_ee_cam": 4x4, "source": "how it was calibrated"},
       "table":    {"z_mm": 0.0}                  # table top height in the base frame, or
                   {"plane": [a, b, c, d]}        # a*x + b*y + c*z + d = 0, normal pointing up (from 3 touched points)
-      "workspace_center_xy_mm": [x, y],          # where objects are placed (touched marker / fixture)
+      "workspace_center_xy_mm": [x, y],          # where objects are placed (touched marker / fixture);
+                                                 #   fallback when job.json has no object_centre_xy_mm
       "sensor": {"sigma_mm": 0.77,               # depth noise (datasheet precision at the working distance)
                  "pixel_pitch_mm": 0.47,         # point spacing at the working distance
                  "source": "..."},
@@ -21,8 +22,9 @@ job.json  — one scan; written by the operator software
       "object": {"length": L, "width": W, "height": H},   # largest object this scan may contain
       "footprint": "box" | "cylinder",                    # cylinder if the object may sit at any rotation
       "placement_tolerance_mm": m,
-      "output_voxel_mm": 1.0
-    }
+      "output_voxel_mm": 1.0,
+      "object_centre_xy_mm": [x, y]                       # optional: object centre for the pose set used
+    }                                                     #   (written by the operator app); overrides the system value
 
 Every processing number below states where it comes from, so it can be tuned on the real system.
 """
@@ -141,8 +143,12 @@ def load(system_path, job_path):
     obj = job["object"]
     L, W, H = float(obj["length"]), float(obj["width"]), float(obj["height"])
     m = float(job.get("placement_tolerance_mm", 0.0))
+    # the object centre depends on the waypoint set chosen for this scan, so the job's value wins
+    centre = job.get("object_centre_xy_mm", sys_doc.get("workspace_center_xy_mm"))
+    if centre is None:
+        raise ValueError("no workspace centre: job.json object_centre_xy_mm or system.json workspace_center_xy_mm")
     ws = Workspace(plane=plane,
-                   center_xy=np.asarray(sys_doc["workspace_center_xy_mm"], float),
+                   center_xy=np.asarray(centre, float),
                    footprint=job.get("footprint", "box"),
                    half_xy=np.array([L / 2 + m, W / 2 + m]),
                    radius=float(np.hypot(L, W) / 2 + m),
