@@ -1,0 +1,22 @@
+# Scans (input) and results (output) are data: kept on the machine, not in git
+raw/
+data/
+results/
+demos/
+
+# Development notes and tools not part of the delivered pipeline (kept locally, 2026-12-11)
+CLAUDE.md
+docs/progress.md
+docs/design_decisions.md
+docs/robot_testing.md
+docs/hand_eye_calibration.md
+configs/turntable/
+tools/hand_eye_checkerboard.py
+tools/hand_eye_synthetic.py
+tools/turntable_to_robot.py
+tools/fk_diagnosis/
+
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store

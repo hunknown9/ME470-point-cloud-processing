@@ -1,5 +1,5 @@
 {
- "_help": "Real arm, NO hand-eye calibration yet (2026-12-06). Use: python3.12 run_pipeline.py --scan <app scan folder> --system configs/robot/system_uncalibrated.json (job.json comes from the scan folder). Replace hand_eye with the calibrated result (tools/hand_eye_checkerboard.py) when it exists.",
+ "_help": "Real arm, nominal camera mount (no hand-eye calibration). Use: python3.12 run_pipeline.py --scan <app scan folder> --system configs/robot/system_uncalibrated.json (job.json comes from the scan folder). Replace hand_eye with a calibrated T_ee_cam if one is measured.",
  "units": "mm",
  "hand_eye": {
   "_help": "T_ee_cam: EE = DH frame 6 of ../ME470-integrated_sw/config/robot.toml (J6 axis at the receiving-lens height, z6 = J6 axis, x6 = view) -> Helios camera frame (x right, y down, z forward)",
@@ -18,6 +18,6 @@
   "source": "LUCID Helios2 family datasheet, Narrow, 1250 mode, 0.5 m; pitch measured at 0.5 m (waypoints keep the camera 0.5 m from the object face)"
  },
  "processing": {
-  "_help": "defaults (pipeline/config.py). Uncalibrated poses may start 10-20 mm apart (1 deg of mount error at 525-779 mm); if ICP fails, try \"icp\": {\"schedule_mm\": [20.0, 8.0, 4.0, 2.0]} (first stage >= expected start error) and record the result in docs/test_log.md"
+  "_help": "defaults (pipeline/config.py). Uncalibrated poses may start 10-20 mm apart (1 deg of mount error at 525-779 mm); if ICP fails, try \"icp\": {\"schedule_mm\": [20.0, 8.0, 4.0, 2.0]} (first stage >= expected start error)"
  }
 }

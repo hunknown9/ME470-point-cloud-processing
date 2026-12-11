@@ -35,7 +35,6 @@ data/<scan name>/
 - `view_XXX.json`: `T_base_ee` = FK of the MEASURED joints (DH frame 6 of `robot.toml`), `q_deg`,
   `j3_gravity_proxy`, `j3_approach` (+1 / -1 / 0), plus the capture tool's metadata.
 - `job.json`: object L/W/H, footprint, tolerance, voxel, `waypoint_set`, `size_range_in`, and
-  **`object_centre_xy_mm`** (x 1000 for the "1m" set, x 800 for "p8m"). The pipeline uses `object_centre_xy_mm`
+  **`object_centre_xy_mm`** (x 700 for the "p7m" sets, 800 for "p8m", 1000 for "1m"). The pipeline uses `object_centre_xy_mm`
   as the workspace centre when present, else `system.json` `workspace_center_xy_mm`.
-- If a J3 offset comes out of the hand-eye calibration, the app must write `T_base_ee` with q3 + offset
-  (`docs/hand_eye_calibration.md`).
+- If a J3 offset is ever calibrated, the app must write `T_base_ee` with q3 + offset.

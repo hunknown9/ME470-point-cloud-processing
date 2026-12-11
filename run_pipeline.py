@@ -22,8 +22,7 @@ Report (report.json): every setting, workspace, point counts, per-view correctio
 overlap gaps before/after registration (informational). Large or patterned corrections mean the
 hand-eye calibration (or robot accuracy) is off — recalibrate rather than trusting ICP.
 
-    python3.12 run_pipeline.py --scan data/turntable_04_robot --viewer
-    python3.12 run_pipeline.py --scan data/my_scan --system configs/system.json --job my_job.json
+    python3.12 run_pipeline.py --scan data/my_scan --system configs/robot/system_uncalibrated.json --viewer
 
 Or from other Python code (e.g. the operator software):  run(scan, system, job, out_dir)
 """
