@@ -16,7 +16,7 @@ reference, how much to crop, how far the rotation may move) made per scan. Those
 made by an LLM coding agent (we used Claude Code) that runs the steps, reads their output and
 viewers, and adjusts them, with the steps below as its guideline.
 
-Result on a 55.88 mm lattice cube (5 views, 2026-12-07): the views agree within 0.67-0.76 mm
+Result on a 50.8 mm lattice cube (5 views, 2026-12-07): the views agree within 0.67-0.76 mm
 (ICP fit), about the sensor noise (0.6-0.8 mm).
 
 ## Input: a scan folder from the app
